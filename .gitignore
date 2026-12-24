@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+# Secrets : seul le modèle sans valeur réelle est versionné
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
