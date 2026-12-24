@@ -29,9 +29,9 @@ Sans vraies valeurs dans `.env.local`, laissez les lignes vides : le site foncti
 | Variable | Obligatoire | Rôle |
 | --- | --- | --- |
 | `RESEND_API_KEY` | pour le formulaire | Clé d'envoi d'e-mails, droit « Sending access » seulement |
-| `DEVIS_EXPEDITEUR` | pour le formulaire | Expéditeur, sur un domaine vérifié dans Resend |
 | `DEVIS_DESTINATAIRE` | pour le formulaire | Boîte qui reçoit les demandes |
-| `FORM_SECRET` | pour le formulaire | 32 caractères minimum : `openssl rand -base64 32` |
+| `DEVIS_EXPEDITEUR` | avec un domaine | Expéditeur, sur un domaine vérifié dans Resend. Par défaut `onboarding@resend.dev`, qui ne livre qu'à l'adresse du compte Resend |
+| `FORM_SECRET` | facultatif | 32 caractères minimum : `openssl rand -base64 32`. Par défaut, dérivé de la clé Resend |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | recommandé | Limitation de débit partagée entre toutes les instances |
 | `SITE_URL` | avec un domaine | Adresse canonique, sans barre finale |
 
@@ -41,7 +41,7 @@ Les coordonnées et mentions juridiques, publiques, se renseignent dans `src/con
 ## 4. Configuration Vercel
 
 1. Importer le dépôt Git. Le préréglage Next.js est détecté, `vercel.json` fixe la région Paris (`cdg1`), proche du Sénégal en latence.
-2. **Settings > Environment Variables** : saisir les variables séparément pour Development, Preview et Production, avec une clé Resend et un `FORM_SECRET` différents par environnement. En Preview, viser une boîte de test.
+2. **Settings > Environment Variables** : saisir les variables séparément pour Development, Preview et Production, avec une clé Resend différente par environnement. En Preview, viser une boîte de test.
 3. **Settings > Domains** : ajouter le domaine, choisir la version principale (avec ou sans www) et rediriger l'autre. Vercel fournit le certificat et redirige HTTP vers HTTPS.
 4. **Firewall** : ajouter si possible une règle de débit sur `/api/devis`.
 5. Vérifier que l'offre Vercel choisie autorise un usage commercial (l'offre Hobby est réservée à un usage non commercial).
